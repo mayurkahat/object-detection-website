@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mayur Kahat | Portfolio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">Mayur<span>.</span></div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+      <button id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="about">
+      <p class="tag">Data Science &amp; AI • Pune, India</p>
+      <h1>Hi, I'm Mayur Kahat.</h1>
+      <p class="subtitle">
+        I build machine learning models, computer vision pipelines, and end-to-end AI applications—turning ideas into working prototypes.
+      </p>
+      <div class="hero-buttons">
+        <a href="#projects" class="btn primary">View Projects</a>
+        <a href="https://github.com/mayurkahat" target="_blank" class="btn secondary">GitHub</a>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <h2>Featured Projects</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Real-Time Object Detection</h3>
+          <p>Custom YOLOv8 computer vision pipeline trained on COCO classes with real-time webcam inference.</p>
+          <div class="tags">
+            <span>PyTorch</span><span>YOLOv8</span><span>Python</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Document Q&amp;A RAG System</h3>
+          <p>Retrieval-Augmented Generation assistant using FAISS vector search, SentenceTransformers, and LLMs for fast document querying.</p>
+          <div class="tags">
+            <span>FAISS</span><span>LangChain</span><span>NLP</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>ESP32 Smart IoT Automation</h3>
+          <p>Wi-Fi enabled sensor monitoring and local web server controller built on ESP32 hardware.</p>
+          <div class="tags">
+            <span>ESP32</span><span>C++</span><span>IoT</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <h2>Get in Touch</h2>
+      <p class="contact-text">Open to ML Engineering &amp; Data Science internships and interesting collaborations.</p>
+      <div class="contact-actions">
+        <button id="copy-email" class="btn primary" data-email="your.email@example.com">Copy Email</button>
+        <a href="https://linkedin.com" target="_blank" class="btn secondary">LinkedIn</a>
+      </div>
+      <p id="copy-status" class="status-msg"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="year"></span> Mayur Kahat. Hosted on Cloudflare Pages.</p>
+  </footer>
+
+  <script src="scripts.js"></script>
+</body>
+</html>
