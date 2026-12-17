@@ -31,4 +31,27 @@ copyBtn.addEventListener("click", async () => {
   setTimeout(() => (statusMsg.textContent = ""), 3000);
 });
 
+const API_URL = "https://YOUR-TUNNEL-URL.trycloudflare.com/predict";
+
+document.getElementById("detect-btn").addEventListener("click", async () => {
+  const fileInput = document.getElementById("image-input");
+  const output = document.getElementById("result-output");
+
+  if (!fileInput.files.length) {
+    output.textContent = "Please select an image first.";
+    return;
+  }
+
+  output.textContent = "Running model...";
+  const formData = new FormData();
+  formData.append("file", fileInput.files[0]);
+
+  try {
+    const res = await fetch(API_URL, { method: "POST", body: formData });
+    const data = await res.json();
+    output.textContent = JSON.stringify(data.detections, null, 2);
+  } catch (err) {
+    output.textContent = "Server is offline right now. Start FastAPI + Cloudflare Tunnel to test.";
+  }
+});
 
