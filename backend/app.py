@@ -42,11 +42,11 @@ async def predict(file: UploadFile = File(...)):
             img_np = np.expand_dims(img_np, axis=0)
 
         outputs = session.run(None, {input_name: img_np})
-        boxes, labels, scores = outputs[0], outputs[1], outputs[2]
+        boxes, scores, labels = outputs[0], outputs[1], outputs[2]  # Swapped here!
 
         detections = []
         for box, label, score in zip(boxes, labels, scores):
-            if float(score) >= 0.25:
+            if float(score) >= 0.4:
                 idx = int(label)
                 name = VOC_CLASSES[idx] if idx < len(VOC_CLASSES) else str(idx)
                 detections.append({
@@ -54,6 +54,7 @@ async def predict(file: UploadFile = File(...)):
                     "confidence": round(float(score), 3),
                     "box": [round(float(x), 1) for x in box]
                 })
+
 
         return {"detections": detections}
     except Exception as e:
