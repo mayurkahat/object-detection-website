@@ -29,24 +29,33 @@ def health():
 
 @app.post("/predict")
 async def predict(file: UploadFile = File(...)):
-    image_bytes = await file.read()
-    image = Image.open(io.BytesIO(image_bytes)).convert("RGB").resize((320, 320))
-    
-    # Convert to CHW float32 tensor in [0, 1]
-    img_np = np.array(image, dtype=np.float32) / 255.0
-    img_np = np.transpose(img_np, (2, 0, 1))  # (3, 320, 320)
+    try:
+        image_bytes = await file.read()
+        image = Image.open(io.BytesIO(image_bytes)).convert("RGB").resize((320, 320))
 
-    boxes, labels, scores = session.run(None, {input_name: img_np})
+        img_np = np.array(image, dtype=np.float32) / 255.0
+        img_np = np.transpose(img_np, (2, 0, 1))  # (3, 320, 320)
 
-    detections = []
-    for box, label, score in zip(boxes, labels, scores):
-        if float(score) >= 0.4:
-            idx = int(label)
-            name = VOC_CLASSES[idx] if idx < len(VOC_CLASSES) else str(idx)
-            detections.append({
-                "label": name,
-                "confidence": round(float(score), 3),
-                "box": [round(float(x), 1) for x in box]
-            })
+        # Auto-add batch dimension if the ONNX model expects 4D (1, 3, 320, 320)
+        expected_dims = len(session.get_inputs()[0].shape)
+        if expected_dims == 4:
+            img_np = np.expand_dims(img_np, axis=0)
 
-    return {"detections": detections}
+        outputs = session.run(None, {input_name: img_np})
+        boxes, labels, scores = outputs[0], outputs[1], outputs[2]
+
+        detections = []
+        for box, label, score in zip(boxes, labels, scores):
+            if float(score) >= 0.25:
+                idx = int(label)
+                name = VOC_CLASSES[idx] if idx < len(VOC_CLASSES) else str(idx)
+                detections.append({
+                    "label": name,
+                    "confidence": round(float(score), 3),
+                    "box": [round(float(x), 1) for x in box]
+                })
+
+        return {"detections": detections}
+    except Exception as e:
+        return {"error": str(e)}
+
