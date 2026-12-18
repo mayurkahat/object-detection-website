@@ -31,8 +31,7 @@ copyBtn.addEventListener("click", async () => {
   setTimeout(() => (statusMsg.textContent = ""), 3000);
 });
 
-const API_URL = "https://YOUR-TUNNEL-URL.trycloudflare.com/predict";
-
+const API_URL = "https://object-detection-website-2791.onrender.com";
 document.getElementById("detect-btn").addEventListener("click", async () => {
   const fileInput = document.getElementById("image-input");
   const output = document.getElementById("result-output");
